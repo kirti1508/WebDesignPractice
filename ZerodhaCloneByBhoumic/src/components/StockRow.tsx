@@ -39,7 +39,7 @@ function StockRow(props: props) {
                         <p className={`lg:text-xs xl:text-sm py-1 text-color min-w-12`}>{((props.change*props.price)/100).toFixed(2)}</p>
                         <p className={`lg:text-xs xl:text-sm py-1 text-gray-600 min-w-12`}>{props.change}%</p>
                         <p><FontAwesome name={isPositive ? "angle-up" : "angle-down"} size={20} className={`min-w-6 pl-2 lg:text-xs xl:text-sm py-1 ${isPositive ? "text-green-600" : "text-red-500" } pl-2`} /></p>
-                        <p className={`lg:text-xs xl:text-sm py-1 min-w-12 font-[400] pl-2 ${isPositive ? "text-green-600" : "text-red-500" }`}>{(props.price*1).toFixed(2)}</p>
+                        <p className={`lg:text-xs xl:text-sm py-1 min-w-16 font-[400] pl-2 ${isPositive ? "text-green-600" : "text-red-500" }`}>{(props.price*1).toFixed(2)}</p>
                     </div>
                 ) : (
                     <div className="flex items-center gap-2">
@@ -55,9 +55,7 @@ function StockRow(props: props) {
                                 e.stopPropagation();
                                 const confirmed = window.confirm( `Delete ${props.stockName} from watchlist?`);
                                 if (confirmed) props.onDelete; 
-                            }}
-                            className="border px-2 xl:px-3 py-1 rounded-md hover:bg-red-100">
-
+                            }} className="border px-2 xl:px-3 py-1 rounded-md hover:bg-red-100">
                             <FontAwesome name="trash" size={15} color="#999" />
                         </button>
 
