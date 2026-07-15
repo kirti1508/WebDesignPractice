@@ -9,13 +9,13 @@ export default function RootLayout() {
       <div className='h-screen overflow-hidden bg-gray-100'>
         <Header />
         <div className='bg-gray-100 text-xs shadow-sm'>
-          <div className="bg-white flex items-center mx-auto w-full max-w-[1440px]">
-            <div className="flex text-xs lg:w-[30%] items-center lg:px-1 border-x-[2px] border-gray-200">
-              <aside className="hidden lg:flex flex-col w-full overflow-y-auto h-screen lg:px-2" >
+          <div className="bg-white flex mx-auto w-full max-w-[1440px]">
+            <div className="flex text-xs lg:w-[30%] lg:px-1 border-x-[2px] border-gray-200 h-[99vh] relative">
+              <aside className="hidden lg:flex flex-col w-full overflow-y-auto lg:px-2 " >
                 <Leftside />
               </aside>
             </div>
-            <div className="py-4 w-full lg:w-[70%] overflow-y-auto h-screen px-2 lg:px-5">
+            <div className="py-3 w-full lg:w-[70%] overflow-y-auto h-screen px-2 lg:px-5">
               <Stack screenOptions={{ headerShown: false, }} />
             </div>
           </div>

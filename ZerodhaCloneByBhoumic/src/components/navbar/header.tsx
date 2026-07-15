@@ -1,7 +1,43 @@
-import { Link } from 'expo-router';
+import { FontAwesome, FontAwesome5 } from "@expo/vector-icons";
+import { Href, Link, usePathname } from 'expo-router';
 import { useState } from 'react';
-export default function Header() {
+import NavLink from '../ui/NavLink';
+type LinkDetail = { href: any, text: any, active?: boolean, handlerFunc?: () => void }
 
+function nav_link(LinkDetail: LinkDetail) {
+    const pathname = usePathname();
+    const active = LinkDetail.href == pathname;
+    const baseclass = "px-4 py-4 text-xs border-b-2 outline-none text-[13px]";
+    const activeClass = "border-red-200 hover:bg-red-100 font-bold text-orange-500";
+    const inactiveClass = "border-gray-200 hover:bg-gray-100 text-color-default";
+    return (
+        <>
+            <Link 
+            key={LinkDetail.text}
+            href={LinkDetail.href}
+            onPress={() => LinkDetail.handlerFunc?.()}
+                className={`${baseclass} 
+                ${active ? activeClass : inactiveClass}
+                ${LinkDetail.href == "/marketwatch" && "lg:hidden"}
+                `}>
+                {LinkDetail.text}
+            </Link>
+
+        </>
+    )
+}
+
+export default function Header() {
+    type NavLinkItem = { href: Href; title: string; };
+    const navlinks: NavLinkItem[] = [
+        { href: "/marketwatch", title: "Marketwatch", },
+        { href: "/", title: "Dashboard", },
+        { href: "/orders", title: "Orders", },
+        { href: "/holdings", title: "Holdings", },
+        { href: "/positions", title: "Positions", },
+        { href: "/bids", title: "Bids", },
+        { href: "/funds", title: "Funds", },
+    ]
     const [isChecked, setIsChecked] = useState(false);
     const [menuOpen, setMenuOpen] = useState(false);
     const menuOpenFunc = () => {
@@ -14,27 +50,25 @@ export default function Header() {
                 <div className="flex h-12 items-center mx-auto w-full max-w-[1440px] relative z-50">
                     <div className="hidden lg:flex lg:grid lg:grid-cols-2 text-xs lg:w-[30%] items-center justify-center px-2 h-full lg:border-r-[1px] lg:border-gray-200">
                         <div className=''>
-                            <p className="font-medium text-gray-700">
-                                NIFTY 50&nbsp;&nbsp;
-                                <span className="text-red-500">
-                                    23382.60 <span className="text-gray-400 inline-block">-109.75 (-0.46%)&nbsp;</span>
-                                </span>
+                            <p className="font-semibold text-gray-700">
+                                NIFTY 50&nbsp;
+                                <span className="text-red-500 inline-block">23382.60</span>
+                                <span className="text-gray-400 inline-block">-109.75 (-0.46%)</span>
                             </p>
                         </div>
                         <div className=''>
-                            <p className="font-medium text-gray-700">
-                                SENSEX&nbsp;&nbsp;
-                                <span className="text-red-500">
-                                    74267.34 <span className="text-gray-400 inline-block">-109.75 (-0.46%)</span>
-                                </span>
+                            <p className="font-semibold text-gray-700">
+                                SENSEX&nbsp;
+                                <span className="text-red-500 inline-block">74267.34</span>
+                                <span className="text-gray-400 inline-block">-109.75 (-0.46%)</span>
                             </p>
                         </div>
                     </div>
 
-                    <div className="flex items-center justify-between w-full lg:w-[70%] px-5 lg:px-2">
-                        <div className="gap-4 md:gap-5 flex items-center justify-between">
+                    <div className="flex items-center justify-between w-full lg:w-[70%] px-6">
+                        <div className="gap-4 flex items-center justify-between">
 
-                                <img className='h-5 w-5' src="https://kite.zerodha.com/static/images/kite-logo.svg" alt="svg" />
+                            <img className='h-5 w-5' src="https://kite.zerodha.com/static/images/kite-logo.svg" alt="svg" />
                             {/* <h1 className="text-lg font-medium text-orange-500 text-xs">
                             </h1> */}
 
@@ -49,43 +83,25 @@ export default function Header() {
 
                         </div>
 
-                        <div className="flex items-center gap-12 block lg:relative">
+                        <div className="flex items-center block lg:relative">
                             <div className="hidden lg:flex items-center text-sm lg:relative">
-                                <Link href="/" className="px-6 py-4 text-xs border-b-2 border-red-200 hover:bg-red-100 outline-none text-orange-500 font-medium text-[13px]">
-                                    Dashboard
-                                </Link>
-
-                                <Link href="/orders" className='px-6 py-4 text-xs border-b-2 border-gray-200 hover:bg-gray-100 outline-none text-[13px] text-gray-500'>
-                                    Orders
-                                </Link>
-
-                                <Link href="/holdings" className='px-6 py-4 text-xs border-b-2 border-gray-200 hover:bg-gray-100 outline-none text-[13px] text-gray-500'>
-                                    Holdings
-                                </Link>
-
-                                <Link href="/positions" className='px-6 py-4 text-xs border-b-2 border-gray-200 hover:bg-gray-100 outline-none text-[13px] text-gray-500'>
-                                    Positions
-                                </Link>
-
-                                <Link href="/funds" className='px-6 py-4 text-xs border-b-2 border-gray-200 hover:bg-gray-100 outline-none text-[13px] text-gray-500'>
-                                    Funds
-                                </Link>
+                                {navlinks.map((link) => {
+                                    return (
+                                        <NavLink href={link.href} text={link.title} />
+                                    )
+                                })}
 
                             </div>
-                            <div className="flex items-center justify-between gap-4 xl:gap-8 text-sm relative lg:border-l-[2px] lg:border-gray-200 pl-1 lg:pl-4">
-                                {/* <button className='icon icon-shopping-cart'>
-                                    B
-                                </button>
-                                <button>
-                                    B
-                                </button> */}
-                                <div className='inline-block text-[10px] md:text-sm flex items-center gap-2'>
+                            <div className="flex items-center justify-between gap-8 xl:gap-4 text-sm relative lg:border-l-[2px] lg:border-gray-200 pl-1 lg:pl-4">
+                                <FontAwesome5 name="shopping-cart" size={15} className="text-gray-600" />
+                                <FontAwesome name="bell" size={15} className="text-gray-600" />
+                                <div className='inline-block flex items-center gap-2'>
                                     <div
                                         onClick={menuOpenFunc}
-                                        className="h-6 w-6 text-[9px] md:w-6 md:h-6 md:text-[9px] rounded-full bg-purple-200 flex items-center justify-center ">
+                                        className="h-4 w-4 text-[7px] text-purple-300 rounded-full bg-purple-100 flex items-center justify-center font-bold">
                                         BG
                                     </div>
-                                    <div className="text-gray-700">SEIS</div>
+                                    <div onClick={menuOpenFunc} className="hidden lg:flex text-gray-700 hover:text-orange-600">SEI892</div>
                                 </div>
 
                             </div>
@@ -100,7 +116,7 @@ export default function Header() {
                             <div className="flex flex-col h-full">
                                 <div className="flex items-start py-3 px-5 border-b flex-col">
                                     <div>
-                                        <p className="text-lg">Bhoumic Garg</p>
+                                        <p className="text-lg -mb-2">Bhoumic Garg</p>
                                         <p className="text-sm">user@gmail.com</p>
                                     </div>
                                 </div>
@@ -125,69 +141,11 @@ export default function Header() {
                                                 />
                                             </div>
                                         </div>
-                                        <Link
-                                            href="/marketwatch"
-                                            onPress={() => setMenuOpen(false)}
-                                            className="px-6 py-4 text-xs border-b-2 border-gray-200  text-sm hover:bg-gray-100 outline-none lg:hidden"
-                                        >
-                                            Marketwatch
-                                        </Link>
-                                        <Link
-                                            href="/"
-                                            onPress={() => setMenuOpen(false)}
-                                            className="px-6 py-4 text-xs border-b-2 border-gray-200  text-sm hover:bg-gray-100 outline-none"
-                                        >
-                                            Dashboard
-                                        </Link>
-                                        <Link
-                                            href="/orders"
-                                            onPress={() => setMenuOpen(false)}
-                                            className="px-6 py-4 text-xs border-b-2 border-gray-200  text-sm hover:bg-gray-100 outline-none"
-                                        >
-                                            Orders
-                                        </Link>
-                                        <Link
-                                            href="/holdings"
-                                            onPress={() => setMenuOpen(false)}
-                                            className="px-6 py-4 text-xs border-b-2 border-gray-200  text-sm hover:bg-gray-100 outline-none"
-                                        >
-                                            Holdings
-                                        </Link>
-                                        <Link
-                                            href="/positions"
-                                            onPress={() => setMenuOpen(false)}
-                                            className="px-6 py-4 text-xs border-b-2 border-gray-200  text-sm hover:bg-gray-100 outline-none"
-                                        >
-                                            Positions
-                                        </Link>
-                                        <Link
-                                            href="/funds"
-                                            onPress={() => setMenuOpen(false)}
-                                            className="px-6 py-4 text-xs border-b-2 border-gray-200  text-sm hover:bg-gray-100 outline-none"
-                                        >
-                                            Bids
-                                        </Link>
-                                        <Link
-                                            href="/funds"
-                                            onPress={() => setMenuOpen(false)}
-                                            className="px-6 py-4 text-xs border-b-2 border-gray-200  text-sm hover:bg-gray-100 outline-none"
-                                        >
-                                            Funds
-                                        </Link>
-                                        <Link
-                                            href="/funds"
-                                            onPress={() => setMenuOpen(false)}
-                                            className="px-6 py-4 text-xs border-b-2 border-gray-200  text-sm hover:bg-gray-100 outline-none"
-                                        >
-                                            Support
-                                        </Link>
-                                        <Link
-                                            href="/funds"
-                                            onPress={() => setMenuOpen(false)}
-                                            className="px-6 py-4 text-xs border-b-2 border-gray-200  text-sm hover:bg-gray-100 outline-none"
-                                        >
-                                            Logout
-                                        </Link>
+                                        {[...navlinks,
+                                        { href: "/logout", title: "Logout" }
+                                        ].map((link) => (
+                                            <NavLink href={link.href} text={link.title} handlerFunc={() => setMenuOpen(false)} />
+                                        ))}
                                     </div>
                                 </nav>
                             </div>

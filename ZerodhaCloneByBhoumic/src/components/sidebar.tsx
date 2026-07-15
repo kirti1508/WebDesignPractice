@@ -2,6 +2,7 @@ import { useState } from 'react';
 import '../../global.css';
 // import { stocks } from '../data/Stocks';
 
+import { FontAwesome6 } from '@expo/vector-icons';
 import StockRow from "./StockRow";
 export default function sidebar() {
     const [stocks, setStocks] = useState([
@@ -28,12 +29,12 @@ export default function sidebar() {
         },
     ]);
 
-    const deleteStock = (id) => {
-        setStocks((oldStocks) =>
-            oldStocks.filter((stock) => stock.id !== id)
-        );
-    };
-    console.log(deleteStock)
+    // const deleteStock = (id) => {
+    //     setStocks((oldStocks) =>
+    //         oldStocks.filter((stock) => stock.id !== id)
+    //     );
+    // };
+    // console.log(deleteStock)
     return (
         <>
             <aside className="hidden w-[25%] border-r lg:flex flex-col">
@@ -62,13 +63,13 @@ export default function sidebar() {
 
                 </div>
 
-                <div className="p-4 border-b bg-white ml-8 pl-2">
+                <div className="p-4 border-b bg-white ml-8 pl-2 relative">
 
                     <input
                         type="text"
                         placeholder="Search stocks..."
                         className="w-full px-4 py-2 border rounded-md outline-none focus:border-blue-500" />
-
+                    <FontAwesome6 name="sliders" size={15} className="text-gray-600 absolute z-50" />
                 </div>
 
                 <div className="flex-1 overflow-y-auto bg-white ml-8 pl-2">
@@ -92,7 +93,8 @@ export default function sidebar() {
                                 <StockRow
                                     key={stock.id}
                                     {...stock}
-                                    onDelete={() => deleteStock(stock.id)}
+                                    onDelete={() => {}}
+                                    // onDelete={() => deleteStock(stock.id)}
                                 />
                             ))
                         ) : (

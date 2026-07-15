@@ -1,26 +1,32 @@
 export const stocks = [
   {
+    stockName: "INFY",
+    exchange: "NSE",
+    price: "1068",
+    change: "1.64",
+  },
+  {
     stockName: "HDFCBANK",
     exchange: "NSE",
-    price: "742.65",
-    change: "1.24",
+    price: "824.25",
+    change: "0.80",
   },
   {
-    stockName: "INFY3",
+    stockName: "TCS",
     exchange: "NSE",
-    price: "1202.50",
+    price: "2069.05",
     change: "0.82",
   },
   {
-    stockName: "INFY4",
+    stockName: "ONGC",
     exchange: "NSE",
-    price: "1202.50",
-    change: "0.82",
+    price: "244.96",
+    change: "0.54",
   },
   {
-    stockName: "INFY5",
+    stockName: "GOLDBEES",
     exchange: "NSE",
-    price: "1202.50",
-    change: "0.82",
+    price: "118.14",
+    change: "-0.24",
   },
 ];

@@ -9,9 +9,27 @@ module.exports = {
 
   presets: [require("nativewind/preset")],
 
-  theme: {
-    extend: {},
-  },
+  // theme: {
+  //   extend: {},
+  // },
 
   plugins: [],
+
+  theme: {
+    extend: {
+      fontFamily: {
+        display: [
+          "Open Sans",
+        ],
+        rounded: [
+          "SF Pro Rounded",
+          "sans-serif",
+        ],
+        mono: ["ui-monospace"],
+        serif: ["Georgia"],
+      },
+
+      colors: {},
+    },
+  },
 };
